@@ -1,17 +1,21 @@
-const CACHE_NAME = 'doit-proto-2';
+const CACHE_NAME = 'doit-v0.1';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './css/styles.css',
   './js/app.js',
+  './js/storage.js',
+  './js/sw-register.js',
   './assets/icon.png'
 ];
 
 const NETWORK_FIRST_PATHS = [
   './index.html',
   './css/styles.css',
-  './js/app.js'
+  './js/app.js',
+  './js/storage.js',
+  './js/sw-register.js'
 ];
 
 // 1. Installation: Grundgerüst vorab cachen

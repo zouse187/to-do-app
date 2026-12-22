@@ -19,29 +19,14 @@
     <h1>doIt<span>.</span></h1>
   </header>
 
-  <div class="tabs">
-    <button class="tab active" id="tabTodos">To-dos</button>
-    <button class="tab" id="tabNotes">Notizen</button>
-  </div>
+  <main>
+    <section id="notesView">
+      <div class="note-form">
+        <textarea id="noteInput" class="note-input"></textarea>
+      </div>
+    </section>
+  </main>
 
-  <!-- To-dos Bereich -->
-  <section id="todosView">
-    <div class="input-row">
-      <input type="text" id="todoInput" placeholder="Was steht an?" />
-      <button class="primary" id="addTodoBtn">+</button>
-    </div>
-    <div class="list" id="todoList"></div>
-  </section>
-
-  <!-- Notizen / Textblöcke Bereich -->
-  <section id="notesView" class="hidden">
-    <div class="note-form">
-      <textarea id="noteInput" placeholder="Textblock oder Gedanken notieren..."></textarea>
-      <button class="primary full-width" id="addNoteBtn">Speichern</button>
-    </div>
-    <div class="list" id="noteList"></div>
-  </section>
-
-  <script src="./js/app.js"></script>
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>
