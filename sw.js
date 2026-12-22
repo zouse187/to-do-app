@@ -1,9 +1,9 @@
-const CACHE_NAME = 'doit-v1';
+const CACHE_NAME = 'doit-proto-1';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon.svg'
+  './icon.png'
 ];
 
 self.addEventListener('install', (event) => {
