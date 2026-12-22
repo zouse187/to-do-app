@@ -15,7 +15,7 @@ Keine Accounts, keine Server, kein Tracking – alle Aufgaben und Textblöcke bl
 ## Installation auf dem Handy
 
 Öffne die App-URL im Browser:
-`https://DEIN-GITHUB-NAME.github.io/doit/`
+`https://zouse187.github.io/doit/`
 
 - **iPhone (Safari):** Auf das **Teilen**-Symbol tippen → **Zum Home-Bildschirm**.
 - **Android (Chrome):** Menü (drei Punkte) öffnen → **App installieren** / **Zum Startbildschirm hinzufügen**.
