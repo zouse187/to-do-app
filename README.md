@@ -1,6 +1,6 @@
 # doIt
 
-Eine minimalistische, lokale **To-do- und Notizen-App** als Progressive Web App (PWA) für iOS und Android.
+Eine **To-do- und Notizen-App** als Progressive Web App (PWA) für iOS und Android.
 
 Keine Accounts, keine Server, kein Tracking – alle Aufgaben und Textblöcke bleiben direkt auf dem jeweiligen Gerät gespeichert.
 
