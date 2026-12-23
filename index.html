@@ -20,9 +20,22 @@
   </header>
 
   <main>
-    <section id="notesView">
+    <div class="tabs" role="tablist">
+        <button type="button" class="tab active" id="tabTodos">To-dos</button>
+        <button type="button" class="tab" id="tabNotes">Notes</button>
+    </div>
+
+    <section id="todosView">
+      <div class="todo-form">
+        <button type="button" class="primary" id="addTodoBtn">Add To-do</button>
+     
+        <textarea class="small-note-input" id="smallNoteInput"></textarea>
+      </div>
+    </section>
+
+    <section id="notesView" class="hidden">
       <div class="note-form">
-        <textarea id="noteInput" class="note-input"></textarea>
+        <textarea class="note-input" id="noteInput"></textarea>
       </div>
     </section>
   </main>

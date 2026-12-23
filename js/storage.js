@@ -6,6 +6,7 @@ const SCHEMA_VERSION = 1;
 const DEFAULT_STATE = {
   version: SCHEMA_VERSION,
   note: '',
+  quickNote: '',
   updatedAt: null
 };
 
@@ -22,7 +23,8 @@ export function loadState() {
       ...DEFAULT_STATE,
       ...parsed,
       // Schützt vor unerwarteten Datentypen
-      note: typeof parsed.note === 'string' ? parsed.note : ''
+      note: typeof parsed.note === 'string' ? parsed.note : '',
+      quickNote: typeof parsed.quickNote === 'string' ? parsed.quickNote : '',
     };
   } catch {
     return { ...DEFAULT_STATE };
