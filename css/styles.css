@@ -92,7 +92,9 @@ button.primary {
 
 .small-note-input {
   min-height: 120px;
-  resize: vertical;
+  overflow: hidden;
+  resize: none;
+  field-sizing: content;
   width: 100%;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -110,7 +112,9 @@ button.primary {
 
 .note-input {
   min-height: 500px;
-  resize: vertical;
+  overflow: hidden;
+  resize: none;
+  field-sizing: content;
   width: 100%;
   background: var(--surface);
   border: 1px solid var(--border);

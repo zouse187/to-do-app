@@ -16,6 +16,23 @@ const noteInput = document.getElementById('noteInput');
 let noteTimerId = null;
 let quickNoteTimerId = null;
 
+// Verhindert Zoom (2+ Finger) und iOS-Gesten-Zoom
+function preventZoom() {
+  document.addEventListener(
+    'touchmove',
+    (event) => {
+      if (event.touches.length > 1) {
+        event.preventDefault();
+      }
+    },
+    { passive: false }
+  );
+
+  document.addEventListener('gesturestart', (event) => {
+    event.preventDefault();
+  });
+}
+
 function setActiveTab(tabName) {
   const isTodos = tabName === 'todos';
 
@@ -24,6 +41,10 @@ function setActiveTab(tabName) {
 
   tabTodos?.classList.toggle('active', isTodos);
   tabNotes?.classList.toggle('active', !isTodos);
+
+  if (!isTodos) {
+    autoResizeTextarea();
+  }
 }
 
 // Bindet ein Textfeld an seinen eigenen Schlüssel im State und gibt eine Flush-Funktion zurück.
@@ -32,6 +53,7 @@ function bindField(element, stateKey, initialValue, getTimerId, setTimerId) {
   if (!element) return () => {};
 
   element.value = initialValue;
+  autoResizeTextarea();
 
   // Speichern ohne auf DEBOUNCE zu warten
   const flushSave = () => {
@@ -45,6 +67,8 @@ function bindField(element, stateKey, initialValue, getTimerId, setTimerId) {
 
   // Bei jeder Eingabe den Timer neu starten
   element.addEventListener('input', () => {
+    autoResizeTextarea();
+
     clearTimeout(getTimerId());
     const nextTimerId = setTimeout(() => {
       saveState({ [stateKey]: element.value });
@@ -54,6 +78,14 @@ function bindField(element, stateKey, initialValue, getTimerId, setTimerId) {
   });
 
   return flushSave;
+}
+
+function autoResizeTextarea(textarea) {
+  if (!textarea) return;
+
+  // Erst auf auto/0 setzen, damit das Feld beim Löschen von Text auch wieder schrumpfen kann
+  textarea.style.height = 'auto';
+  textarea.style.height = `${textarea.scrollHeight}px`;
 }
 
 function init() {
@@ -92,6 +124,7 @@ function init() {
   });
 
   registerServiceWorker('./sw.js');
+  preventZoom();
 }
 
 init()
