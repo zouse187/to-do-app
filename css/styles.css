@@ -80,7 +80,7 @@ h1 span {
 
 button.primary {
   background: var(--accent);
-  color: #fff1f2;
+  color: var(--text);
   border: none;
   border-radius: 12px;
   padding: 12px 18px;
@@ -110,6 +110,64 @@ button.primary {
   border-color: var(--accent);
 }
 
+.note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.note-toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.note-selection {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+}
+
+.note-selection:focus {
+  border-color: var(--accent);
+}
+
+.note-toolbar .note-selection {
+  flex: 1;
+  min-width: 0;
+}
+
+.icon-btn {
+  width: 48px;
+  flex-shrink: 0;
+  /*background: var(--surface);*/
+  background: var(--accent);
+  /*border: 1px solid var(--border);*/
+  border: none;
+  color: var(--text);
+  border-radius: 12px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.icon-btn:focus,
+.icon-btn:active {
+  border-color: var(--accent);
+}
+
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
 .note-input {
   min-height: 500px;
   overflow: hidden;
@@ -128,4 +186,92 @@ button.primary {
 
 .note-input:focus {
   border-color: var(--accent);
+}
+
+.window-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.window-backdrop.hidden {
+  display: none;
+}
+
+.window {
+  width: 100%;
+  max-width: 380px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.window h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.window-input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+}
+
+.window-input:focus {
+  border-color: var(--accent);
+}
+
+.window-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.window-text {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.btn-cancel {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.danger {
+  background: #c62828;
+  border: 1px solid #c62828;
+  color: #fff;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.danger:hover,
+.danger:focus {
+  background: #b71c1c;
+  border-color: #b71c1c;
 }

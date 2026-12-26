@@ -1,4 +1,4 @@
-const CACHE_NAME = 'doit-v0.2.1';
+const CACHE_NAME = 'doit-v0.3';
 const ASSETS = [
   './',
   './index.html',

@@ -25,6 +25,7 @@
         <button type="button" class="tab" id="tabNotes">Notes</button>
     </div>
 
+    <!-- To Dos Seite -->
     <section id="todosView">
       <div class="todo-form">
         <button type="button" class="primary" id="addTodoBtn">Add To-do</button>
@@ -32,12 +33,40 @@
         <textarea class="small-note-input" id="smallNoteInput"></textarea>
       </div>
     </section>
+    <!-- To Dos Seite -->
 
+    <!-- Notizen Seite -->
     <section id="notesView" class="hidden">
       <div class="note-form">
+        <div class="note-toolbar">
+          <select class="note-selection" id="noteSelection"></select>
+          <button type="button" class="icon-btn" id="addNoteBtn" aria-label="Add new note">+</button>
+          <button type="button" class="icon-btn" id="deleteNoteBtn" aria-label="Delete note">-</button>
+        </div>
         <textarea class="note-input" id="noteInput"></textarea>
       </div>
     </section>
+
+    <div class="window-backdrop hidden" id="addNoteWindow" role="dialog" aria-modal="true" aria-labelledby="addNoteTitle">
+        <div class="window">
+            <input type="text" class="window-input" id="newNoteTitleInput" autocomplete="off"/>
+            <div class="window-actions">
+                <button type="button" class="btn-cancel" id="cancelAddNoteBtn">Cancel</button>
+                <button type="button" class="primary" id="confirmAddNoteBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="window-backdrop hidden" id="deleteNoteWindow" role="dialog" aria-modal="true" aria-labelledby="deleteNote">
+        <div class="window">
+            <p class="window-text" id="deleteNoteMessage">Are you sure?</p>
+            <div class="window-actions">
+                <button type="button" class="btn-cancel" id="cancelDeleteNoteBtn">Cancel</button>
+                <button type="button" class="danger" id="confirmDeleteNoteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+    <!-- Notizen Seite -->
   </main>
 
   <script type="module" src="./js/app.js"></script>
